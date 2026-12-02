@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Haskell Knowledge Check — Basics Q&A</title>
+<style>
+  :root {
+    --haskell-purple: #5e5086;
+    --haskell-purple-dark: #453a62;
+    --haskell-purple-light: #f1eef7;
+    --haskell-orange: #e37b40;
+    --haskell-orange-dark: #c9622a;
+    --ink: #2b2a33;
+    --muted: #6b6880;
+    --card-bg: #ffffff;
+    --code-bg: #f5f2fb;
+    --border: #e3dff0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: #faf9fc;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(135deg, var(--haskell-purple-dark) 0%, var(--haskell-purple) 55%, #7a6aa8 100%);
+    color: #fff;
+    padding: 2.2rem 1.2rem 1.8rem;
+    text-align: center;
+  }
+  header.hero h1 { margin: 0 0 .4rem; font-size: 1.7rem; letter-spacing: .01em; }
+  header.hero p { margin: 0 auto; max-width: 46rem; font-size: .95rem; color: #e9e4f5; }
+  header.hero .lambda { color: var(--haskell-orange); font-weight: 700; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+
+  section { margin-top: 2.4rem; }
+  section h2 {
+    display: flex; align-items: center; gap: .6rem;
+    font-size: 1.15rem; color: var(--haskell-purple-dark);
+    border-bottom: 3px solid var(--haskell-orange);
+    padding-bottom: .45rem; margin: 0 0 1rem;
+  }
+  section h2 .chip {
+    background: var(--haskell-purple); color: #fff;
+    font-size: .72rem; font-weight: 600;
+    padding: .15rem .6rem; border-radius: 999px;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+
+  details.q {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--haskell-purple);
+    border-radius: 8px;
+    margin-bottom: .8rem;
+    overflow: hidden;
+  }
+  details.q[open] { border-left-color: var(--haskell-orange); }
+  details.q summary {
+    cursor: pointer;
+    padding: .8rem 1rem;
+    font-weight: 600;
+    list-style: none;
+    display: flex; align-items: flex-start; gap: .65rem;
+  }
+  details.q summary::-webkit-details-marker { display: none; }
+  details.q summary .qnum {
+    flex: 0 0 auto;
+    color: var(--haskell-orange-dark);
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: .85rem;
+    padding-top: .1rem;
+  }
+  details.q summary .qtext { flex: 1; }
+  details.q summary .reveal {
+    flex: 0 0 auto;
+    font-size: .72rem; font-weight: 600;
+    color: var(--haskell-purple);
+    background: var(--haskell-purple-light);
+    border-radius: 999px;
+    padding: .2rem .65rem;
+    margin-top: .1rem;
+    white-space: nowrap;
+  }
+  details.q[open] summary .reveal { color: var(--haskell-orange-dark); background: #fdeee2; }
+  details.q summary:hover { background: #fbfaff; }
+
+  .answer {
+    padding: 0 1rem 1rem 2.6rem;
+    color: #3d3b49;
+  }
+  .answer .alabel {
+    display: inline-block;
+    font-size: .72rem; font-weight: 700;
+    color: var(--haskell-purple-dark);
+    letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: .35rem;
+  }
+  .badge-ext {
+    display: inline-block;
+    font-size: .68rem; font-weight: 700;
+    color: var(--haskell-orange-dark);
+    border: 1px solid var(--haskell-orange);
+    border-radius: 999px;
+    padding: .05rem .5rem;
+    margin-left: .4rem;
+    vertical-align: middle;
+    text-transform: uppercase; letter-spacing: .05em;
+  }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .88em;
+    background: var(--code-bg);
+    color: var(--haskell-purple-dark);
+    padding: .1em .35em;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    overflow-x: auto;
+    margin: .6rem 0;
+  }
+  pre code {
+    background: none; padding: 0; font-size: .86rem;
+    color: var(--ink); line-height: 1.5;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .82rem;
+    margin-top: 3rem;
+  }
+  footer .lambda { color: var(--haskell-orange); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1><span class="lambda">λ</span> Haskell Knowledge Check <span class="lambda">λ</span></h1>
+  <p>A lean self-test set of ~25 questions covering the four Haskell note files: <em>Week 1 L1 — Functional Programming</em>, <em>Haskell basics</em>, <em>Haskell Type Classes</em>, and <em>Haskell Monads</em>. Click a question to reveal its answer.</p>
+</header>
+
+<main>
+
+  <section id="basics">
+    <h2>1. Basics: Syntax &amp; Types <span class="chip">Q5–Q9</span></h2>
+
+    <details class="q">
+      <summary><span class="qnum">Q5</span><span class="qtext">What does <code>:type</code> (<code>:t</code>) do in GHCi, and what does <code>::</code> mean? Predict the outputs of <code>:t 8</code> and <code>:t 9.8</code>.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>::</code> reads "has type"; <code>:t value</code> prints a value's type. Outputs: <code>8 :: Num a =&gt; a</code> and <code>9.8 :: Fractional a =&gt; a</code> — numeric literals are polymorphic over the <code>Num</code>/<code>Fractional</code> classes rather than one fixed type.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q6</span><span class="qtext">What is the difference between <code>Int</code> and <code>Integer</code>?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>Int</code> is fixed precision (fixed size, usually 64 bits); <code>Integer</code> is arbitrary precision, so it can hold values larger than <code>Int</code>. (Similarly, <code>Float</code> vs <code>Double</code> is single vs double precision floating point.)</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q7</span><span class="qtext">What is syntactic sugar? Give an example.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>Special notation that adds no functionality — a plain textual replacement for an expression that could be written a more analytic way. E.g. <code>[1,2,3]</code> is sugar for <code>1:2:3:[]</code>; list comprehensions are sugar too.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q8</span><span class="qtext">Predict the results of <code>succ 4 * 2</code> and <code>max 4 5 + 1</code>.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>10</code> and <code>6</code>. Function application binds tightest, so these are <code>(succ 4) * 2</code> and <code>(max 4 5) + 1</code>. (Operators are just functions: <code>(+) 4 5</code> gives <code>9</code>, and named operators take backticks: <code>n `div` 2</code>.)</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q9</span><span class="qtext"><code>-&gt;</code> is right-associative. What does that mean for <code>add :: Int -&gt; Int -&gt; Int</code>? Predict <code>:t add 1</code> and <code>map (add 1) [1,2,3]</code>.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>Int -&gt; Int -&gt; Int</code> means <code>Int -&gt; (Int -&gt; Int)</code>: <code>add</code> takes one <code>Int</code> and returns a function (currying — every Haskell function takes exactly one input). <code>add 1 :: Int -&gt; Int</code> is a partial application, so <code>map (add 1) [1,2,3]</code> gives <code>[2,3,4]</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="lists">
+    <h2>2. Lists <span class="chip">Q10–Q13</span></h2>
+
+    <details class="q">
+      <summary><span class="qnum">Q10</span><span class="qtext">Predict the results of <code>head [1,2,3]</code>, <code>tail [1,2,3]</code>, <code>take 2 [1,2,3]</code>, <code>drop 2 [1,2,3]</code>, and <code>filter even [1,2,5,6,7,3]</code>.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>1</code>, <code>[2,3]</code>, <code>[1,2]</code>, <code>[3]</code>, <code>[2,6]</code>. <code>head</code>/<code>tail</code> split a list into its first element and the rest (the <code>x</code>/<code>xs</code> convention); <code>filter</code> keeps only the elements where the predicate is <code>True</code>.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q11</span><span class="qtext">Predict the result of <code>[(i,j) | i &lt;- [1,2], j &lt;- [1..4]]</code>.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>[(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(2,4)]</code>. With multiple generators, the rightmost varies fastest — earlier generators act like outer loops.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q12</span><span class="qtext">What does <code>take 10 [ (i,j) | i &lt;- [1,2], j &lt;- [1..] ]</code> produce, and why is an infinite list okay here?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>[(1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(1,9),(1,10)]</code>. <code>[1..]</code> is infinite, but Haskell only computes what <code>take 10</code> actually demands. (<code>..</code> enumerates between endpoints, e.g. <code>[1..5]</code> = <code>[1,2,3,4,5]</code>.)</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q13</span><span class="qtext">Write a function that uppercases a <code>String</code> using a list comprehension.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+<pre><code>upper :: String -&gt; String
+upper s = [toUpper c | c &lt;- s]</code></pre>
+        <p>A <code>String</code> is just <code>[Char]</code>, so you iterate over it like any list. (<code>toUpper</code> needs <code>import Data.Char</code>.)</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="patterns">
+    <h2>3. Pattern Matching, Guards &amp; Recursion <span class="chip">Q14–Q19</span></h2>
+
+    <details class="q">
+      <summary><span class="qnum">Q14</span><span class="qtext">Write your own logical AND (<code>and2 :: Bool -&gt; Bool -&gt; Bool</code>) using pattern matching, including a wildcard.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+<pre><code>and2 :: Bool -&gt; Bool -&gt; Bool
+and2 True b  = b
+and2 False _ = False</code></pre>
+        <p>If the first input is <code>True</code> the answer depends entirely on the second; if <code>False</code>, the result must be <code>False</code> so <code>_</code> (matches anything) is used. Haskell tries equations top to bottom and uses the first matching pattern.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q15</span><span class="qtext">Write a recursive function that sums a list of <code>Int</code>s. Bonus: express the same function with <code>foldr</code>.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+<pre><code>sumList :: [Int] -&gt; Int
+sumList []     = 0
+sumList (x:xs) = x + sumList xs</code></pre>
+        <p>Pattern match on the empty list (base case) and <code>x:xs</code> (head + tail). The one-line folding version: <code>sumList = foldr (+) 0</code> — <code>foldr</code> captures this whole "combine each element with an accumulator" pattern.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q16</span><span class="qtext">Write a recursive function <code>append :: [a] -&gt; [a] -&gt; [a]</code> that joins two lists (like the built-in <code>++</code>).</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+<pre><code>append :: [a] -&gt; [a] -&gt; [a]
+append []     ys = ys
+append (x:xs) ys = x : append xs ys</code></pre>
+        <p>Empty first list → just return the second; otherwise put the head of the first in front of appending the tail. Tracing <code>append [1,2] [3]</code>: <code>1 : (2 : [3])</code> = <code>[1,2,3]</code>.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q17</span><span class="qtext">Predict the result of <code>multiples 98</code>:</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+<pre><code>multiples :: Int -&gt; Int
+multiples n
+  | n `mod` 7 == 0 = 7
+  | n `mod` 6 == 0 = 6
+  | n `mod` 5 == 0 = 5
+  | n `mod` 4 == 0 = 4
+  | n `mod` 3 == 0 = 3
+  | n `mod` 2 == 0 = 2
+  | otherwise      = 1</code></pre>
+        <p><code>7</code> — guards are tried top to bottom, and 98 is divisible by 7 (7 × 14), so the first guard wins. <code>otherwise</code> is the catch-all. (Guards suit several cases; an <code>if</code> in Haskell always requires an <code>else</code>.)</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q18</span><span class="qtext">What is a <code>where</code> clause (local helper)? Give an example.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>A definition local to one equation, written indented under a <code>where</code> — used when a function needs a sub-process or an extra variable:</p>
+<pre><code>circleArea :: Double -&gt; Double
+circleArea r = pi * rSquared
+  where rSquared = r * r</code></pre>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q19</span><span class="qtext">What is a lambda expression? What is the operator-section equivalent of <code>\x -&gt; x &gt; 10</code>?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>An anonymous function <code>\x -&gt; ...</code>, handy for one-off expressions like <code>filter (\x -&gt; x &gt; 10) xs</code>. The operator section <code>(&gt; 10)</code> abbreviates exactly that; likewise <code>(+ 1)</code>, <code>(2 *)</code>, <code>(`div` 2)</code>, and <code>(== y)</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="typeclasses">
+    <h2>4. Type Classes <span class="chip">Q20–Q25</span></h2>
+
+    <details class="q">
+      <summary><span class="qnum">Q20</span><span class="qtext">What is a type class, and what is an instance?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>A type class names a collection of operations that a type <em>may</em> support; an instance says how a particular type supports them (like a Java interface and its implementations). E.g. <code>Eq</code> names <code>(==)</code>, and an <code>Eq Bool</code> instance defines equality for <code>Bool</code>.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q21</span><span class="qtext">What does a constraint like <code>Eq a =&gt;</code> in <code>count :: Eq a =&gt; a -&gt; [a] -&gt; Int</code> mean?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>It restricts the polymorphic function to types that are instances of <code>Eq</code> — read <code>=&gt;</code> as "if...then": <em>if</em> <code>a</code> has an <code>Eq</code> instance, <em>then</em> this signature applies. <code>count</code> needs it because it filters with <code>(== x)</code>. (In a polymorphic type, every repeated type variable must be the same type.)</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q22</span><span class="qtext">What is a superclass? Give the <code>Ord</code> example.</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>class Eq a =&gt; Ord a</code> — <code>Eq</code> is a superclass of <code>Ord</code>: every ordered type must already have an <code>Eq</code> instance (you can't order values you can't compare). <code>Ord</code> provides <code>compare :: a -&gt; a -&gt; Ordering</code> (with values <code>LT</code>/<code>EQ</code>/<code>GT</code>), <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>max</code>, and <code>min</code>.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q23</span><span class="qtext">With <code>data Party = Red | Blue | Green | Yellow</code> and nothing else declared, what happens for <code>Red == Blue</code> and for evaluating <code>Red</code> in GHCi?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>Both are compile errors: <code>No instance for (Eq Party)</code> from using <code>==</code>, and <code>No instance for (Show Party)</code> when trying to print <code>Red</code>. A fresh data type supports no operations until you provide (or derive) instances for them.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q24</span><span class="qtext">How do you fix that without hand-writing instances, and what ordering does a derived <code>Ord</code> get?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>Add <code>deriving (Eq, Ord, Show, ...)</code> and Haskell writes the instances mechanically. A derived <code>Ord</code> follows declaration order: <code>Red &lt; Blue &lt; Green &lt; Yellow</code> — so in a vote tie, the last-declared party (<code>Yellow</code>) wins.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q25</span><span class="qtext">Why does this fail to compile, and how do you fix it?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+<pre><code>sumAll :: [a] -&gt; a
+sumAll []     = 0
+sumAll (x:xs) = x + sumAll xs</code></pre>
+        <p>Nothing says <code>a</code> is a number, so <code>+</code> and <code>0</code> aren't available for it — the function could be asked to sum a list of characters. Fix: constrain to the <code>Num</code> class with <code>sumAll :: Num a =&gt; [a] -&gt; a</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="monads">
+    <h2>5. Purity, Effects &amp; Monads <span class="chip">Q1–Q4</span></h2>
+
+    <details class="q">
+      <summary><span class="qnum">Q1</span><span class="qtext">What does it mean for a function to be <em>pure</em>, and what is an <em>impure</em> function? What is the goal of functional programming regarding them?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>A pure function always gives the same answer for the same input and does nothing besides compute that result (<code>f :: a -&gt; b</code>). An impure function has effects — it can fail, produce output, or read/update state. The FP goal is to keep as much of the program pure as possible and push effects to the edges.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q2</span><span class="qtext">How does Haskell give an effectful function a type? What is <code>M</code> in <code>a -&gt; M b</code>?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>Effectful functions have shape <code>a -&gt; M b</code>: input <code>a</code>, output <code>b</code>, effect <code>M</code> (e.g. <code>Maybe</code> = possible failure). <code>M</code> is not a type but a <strong>type constructor</strong> — a function on types (<code>Maybe</code> applied to <code>Int</code> gives <code>Maybe Int</code>). Kinds describe this: <code>Int :: *</code> is a concrete type, but <code>Maybe :: * -&gt; *</code> is a function on types.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q3</span><span class="qtext">Given <code>f :: a -&gt; b</code> and <code>g :: b -&gt; c</code>, what is the type of <code>g . f</code>? And why can't <code>.</code> compose <code>f :: a -&gt; M b</code> with <code>g :: b -&gt; M c</code> the same way?</span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p><code>g . f :: a -&gt; c</code> — <code>f</code>'s output feeds into <code>g</code>. For the effectful versions, <code>g</code> wants a <code>b</code> but <code>f</code> returns <code>M b</code>; composing them needs a way to get from <code>M b</code> back to a <code>b</code> for <code>g</code>, and how to do that depends on what <code>M</code> is. This is exactly the composition problem monads solve.</p>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="qnum">Q4</span><span class="qtext">What must a monad provide to solve that composition problem?<span class="badge-ext">Extension</span></span><span class="reveal">Reveal</span></summary>
+      <div class="answer"><span class="alabel">Answer</span>
+        <p>A type constructor <code>M</code> together with an answer to the problem: operations that sequence effectful functions — concretely <code>return :: a -&gt; M a</code> and bind <code>(&gt;&gt;=) :: M a -&gt; (a -&gt; M b) -&gt; M b</code>. With these, <code>a -&gt; M b</code> followed by <code>b -&gt; M c</code> composes to give <code>a -&gt; M c</code>.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer><span class="lambda">λ</span> 25 questions · 5 sections · answers hidden until you click</footer>
+
+</main>
+</body>
+</html>
