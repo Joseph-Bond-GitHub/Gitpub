@@ -1,0 +1,73 @@
+============================================================
+STUDENT DATABASE ANALYSIS
+============================================================
+
+Enter your numerical answers after each >>>.
+
+Do not change the question numbers or labels.
+Enter integers only.
+Leave unanswered questions blank.
+
+------------------------------------------------------------
+PART 1: RETRIEVING INFORMATION
+------------------------------------------------------------
+
+1. Score for Alfie >>>
+2. Attendance for Amelia >>>
+3. Score for Ben >>>
+4. Year for Chloe >>>
+5. Attendance for Daniel >>>
+6. Score for Isla >>>
+7. Score for Oscar >>>
+8. Attendance for Poppy >>>
+9. Year for Sophie >>>
+10. Total number of students >>>
+
+------------------------------------------------------------
+PART 2: FILTERING AND COUNTING
+------------------------------------------------------------
+
+11. Number of Maths students >>>
+12. Number of CS students >>>
+13. Number of Physics students >>>
+14. Number of passing students >>>
+15. Number of failing students >>>
+16. Number of first-class students >>>
+17. Number with attendance >= 90 >>>
+18. Number with attendance < 75 >>>
+19. Number of first-year students >>>
+20. Number of second-year students >>>
+
+------------------------------------------------------------
+PART 3: CALCULATIONS AND AGGREGATION
+------------------------------------------------------------
+
+21. Total score >>>
+22. Total attendance >>>
+23. Average score >>>
+24. Average attendance >>>
+25. Highest score >>>
+26. Lowest score >>>
+27. Highest attendance >>>
+28. Lowest attendance >>>
+29. Total Maths score >>>
+30. Total Physics score >>>
+
+------------------------------------------------------------
+PART 4: ADVANCED QUERIES
+------------------------------------------------------------
+
+31. First-class score AND attendance >= 90 >>>
+32. Score < 50 AND attendance < 75 >>>
+33. First-class CS students >>>
+34. Passing first-year students >>>
+35. Total second-year score >>>
+36. Highest first-year score >>>
+37. Total attendance of first-class students >>>
+38. First-class score OR attendance >= 90 >>>
+39. Average score where attendance >= 90 >>>
+40. Number of distinct scores >>>
+
+============================================================
+END OF ANSWER FILE
+============================================================

@@ -1,0 +1,242 @@
+[
+    {
+        "function": "Part 1 - stations",
+        "expression": "stations smallNetwork",
+        "expected": "\"ABCD\"",
+        "hint": "Include both departure and destination stations, removing duplicates while preserving first occurrence."
+    },
+    {
+        "function": "Part 1 - stations",
+        "expression": "stations ([] :: Network Int)",
+        "expected": "([] :: [Int])",
+        "hint": "An empty network contains no stations."
+    },
+    {
+        "function": "Part 1 - stations",
+        "expression": "stations cityNetwork",
+        "expected": "[Central,North,South,Airport,University]",
+        "hint": "Your function must work for custom station types, not just characters or strings."
+    },
+    {
+        "function": "Part 1 - outgoing",
+        "expression": "outgoing smallNetwork 'A'",
+        "expected": "[('A','B',4,5),('A','C',2,8)]",
+        "hint": "Check the departure station and preserve the original connection order."
+    },
+    {
+        "function": "Part 1 - outgoing",
+        "expression": "outgoing smallNetwork 'D'",
+        "expected": "([] :: Network Char)",
+        "hint": "A station may have incoming connections without having any outgoing connections."
+    },
+    {
+        "function": "Part 1 - outgoing",
+        "expression": "outgoing parallelNetwork 'X'",
+        "expected": "[('X','Y',5,10),('X','Y',10,5)]",
+        "hint": "Do not remove parallel connections just because they lead to the same destination."
+    },
+    {
+        "function": "Part 1 - direct",
+        "expression": "direct smallNetwork 'A' 'B'",
+        "expected": "True",
+        "hint": "Look for a connection with both the correct departure and destination."
+    },
+    {
+        "function": "Part 1 - direct",
+        "expression": "direct smallNetwork 'B' 'A'",
+        "expected": "False",
+        "hint": "A railway connection is directional. The reverse connection may not exist."
+    },
+    {
+        "function": "Part 1 - reverseNetwork",
+        "expression": "reverseNetwork [(1,2,10,3),(2,3,15,4)]",
+        "expected": "([(2,1,10,3),(3,2,15,4)] :: Network Int)",
+        "hint": "Swap the first two components of each tuple, leaving the duration and fare unchanged."
+    },
+    {
+        "function": "Part 1 - reverseNetwork",
+        "expression": "reverseNetwork (reverseNetwork cityNetwork)",
+        "expected": "cityNetwork",
+        "hint": "Reversing every connection twice should restore the original network."
+    },
+    {
+        "function": "Part 2 - stops",
+        "expression": "stops journey3",
+        "expected": "\"ABCD\"",
+        "hint": "Recursively collect the current station and the stations in the remaining journey."
+    },
+    {
+        "function": "Part 2 - stops",
+        "expression": "stops (End (7 :: Int))",
+        "expected": "[7]",
+        "hint": "End still represents a station and should contribute one element to the list."
+    },
+    {
+        "function": "Part 2 - duration",
+        "expression": "duration journey3",
+        "expected": "8",
+        "hint": "Add the duration of every Leg. Do not add the fares."
+    },
+    {
+        "function": "Part 2 - duration",
+        "expression": "duration journey4",
+        "expected": "0",
+        "hint": "The End constructor contains no further travelling time."
+    },
+    {
+        "function": "Part 2 - fare",
+        "expression": "fare journey2",
+        "expected": "11",
+        "hint": "Add the fare component of each Leg."
+    },
+    {
+        "function": "Part 2 - fare",
+        "expression": "fare (End Central)",
+        "expected": "0",
+        "hint": "A journey without any connections has no travelling cost."
+    },
+    {
+        "function": "Part 2 - validJourney",
+        "expression": "validJourney smallNetwork journey3",
+        "expected": "True",
+        "hint": "Check each connection against the network, then continue with the remaining journey."
+    },
+    {
+        "function": "Part 2 - validJourney",
+        "expression": "validJourney smallNetwork invalidJourney1",
+        "expected": "False",
+        "hint": "Matching stations is not sufficient. The fare and duration must also match."
+    },
+    {
+        "function": "Part 2 - validJourney",
+        "expression": "validJourney smallNetwork invalidJourney2",
+        "expected": "False",
+        "hint": "A journey cannot use a connection that is missing from the network."
+    },
+    {
+        "function": "Part 2 - validJourney",
+        "expression": "(validJourney smallNetwork cyclicJourney, validJourney smallNetwork (End 'Z'))",
+        "expected": "(True,True)",
+        "hint": "This function checks connection validity only. It permits repeated stations and an End requires no connection."
+    },
+    {
+        "function": "Part 3 - journeysFrom",
+        "expression": "journeysFrom smallNetwork 'A' 'D' []",
+        "expected": "[journey3,journey1,journey2]",
+        "hint": "Explore connections depth-first in their original order. Record visited stations before recursing."
+    },
+    {
+        "function": "Part 3 - journeysFrom",
+        "expression": "journeysFrom smallNetwork 'A' 'D' ['B']",
+        "expected": "[journey2]",
+        "hint": "Previously visited stations cannot be included in any returned journey."
+    },
+    {
+        "function": "Part 3 - journeysFrom",
+        "expression": "journeysFrom smallNetwork 'A' 'A' ['A']",
+        "expected": "([] :: [Journey Char])",
+        "hint": "Check whether the current station has already been visited before checking whether it is the destination."
+    },
+    {
+        "function": "Part 3 - findJourneys",
+        "expression": "findJourneys smallNetwork 'D' 'A'",
+        "expected": "([] :: [Journey Char])",
+        "hint": "If there are no possible connections to explore, there should be no possible journeys."
+    },
+    {
+        "function": "Part 3 - findJourneys",
+        "expression": "findJourneys smallNetwork 'Z' 'Z'",
+        "expected": "[End 'Z']",
+        "hint": "When the starting station is the destination, no travelling is required."
+    },
+    {
+        "function": "Part 3 - findJourneys",
+        "expression": "findJourneys parallelNetwork 'X' 'Z'",
+        "expected": "[Leg 'X' 5 10 (Leg 'Y' 5 2 (End 'Z')),Leg 'X' 10 5 (Leg 'Y' 5 2 (End 'Z'))]",
+        "hint": "Explore each connection independently, including parallel connections."
+    },
+    {
+        "function": "Part 3 - reachable",
+        "expression": "reachable numericNetwork 1 4",
+        "expected": "True",
+        "hint": "A direct connection is not necessary when an indirect journey exists."
+    },
+    {
+        "function": "Part 3 - reachable",
+        "expression": "reachable numericNetwork 1 6",
+        "expected": "False",
+        "hint": "Some stations belong to disconnected parts of the network."
+    },
+    {
+        "function": "Part 3 - via",
+        "expression": "via 'C' sampleJourneys",
+        "expected": "[journey2,journey3]",
+        "hint": "Check whether the required station appears anywhere in the journey's list of stops."
+    },
+    {
+        "function": "Part 3 - withinTime",
+        "expression": "withinTime 8 sampleJourneys",
+        "expected": "[journey2,journey3]",
+        "hint": "The time limit is inclusive. Keep journeys whose duration equals the limit."
+    },
+    {
+        "function": "Part 4 - cheapest",
+        "expression": "cheapest sampleJourneys",
+        "expected": "Just journey1",
+        "hint": "Compare total fares, rather than the fares of individual connections."
+    },
+    {
+        "function": "Part 4 - cheapest",
+        "expression": "cheapest ([] :: [Journey Char])",
+        "expected": "(Nothing :: Maybe (Journey Char))",
+        "hint": "Handle the empty list before attempting to select a journey."
+    },
+    {
+        "function": "Part 4 - cheapest",
+        "expression": "cheapest [Leg 'A' 10 5 (End 'B'),Leg 'A' 3 5 (End 'C')]",
+        "expected": "Just (Leg 'A' 3 5 (End 'C'))",
+        "hint": "When fares are equal, compare journey durations."
+    },
+    {
+        "function": "Part 4 - cheapest",
+        "expression": "cheapest [Leg 'A' 3 5 (End 'B'),Leg 'A' 3 5 (End 'C')]",
+        "expected": "Just (Leg 'A' 3 5 (End 'B'))",
+        "hint": "When both fare and duration are equal, preserve the first journey."
+    },
+    {
+        "function": "Part 4 - fastest",
+        "expression": "fastest sampleJourneys",
+        "expected": "Just journey2",
+        "hint": "Compare the total travelling duration of each journey."
+    },
+    {
+        "function": "Part 4 - fastest",
+        "expression": "fastest ([] :: [Journey Char])",
+        "expected": "(Nothing :: Maybe (Journey Char))",
+        "hint": "An empty list should produce Nothing."
+    },
+    {
+        "function": "Part 4 - fastest",
+        "expression": "fastest [Leg 'A' 5 10 (End 'B'),Leg 'A' 5 3 (End 'C'),Leg 'A' 5 3 (End 'D')]",
+        "expected": "Just (Leg 'A' 5 3 (End 'C'))",
+        "hint": "Compare fares when durations are equal, and retain the first journey if both are equal."
+    },
+    {
+        "function": "Part 4 - report",
+        "expression": "report londonJourney",
+        "expected": "\"London -> Oxford -> Reading | 80 min | GBP 35\"",
+        "hint": "Check the separators, station order, spaces, total duration and total fare."
+    },
+    {
+        "function": "Part 4 - report",
+        "expression": "report (End \"Lancaster\")",
+        "expected": "\"Lancaster | 0 min | GBP 0\"",
+        "hint": "A single-station journey has no arrows, travelling time or travelling cost."
+    },
+    {
+        "function": "Part 4 - plan",
+        "expression": "(plan smallNetwork 'A' 'D',plan smallNetwork 'D' 'A')",
+        "expected": "((Just journey1,Just journey2),(Nothing,Nothing))",
+        "hint": "Return the cheapest journey first and fastest second. Remember that no journey may exist."
+    }
+]
