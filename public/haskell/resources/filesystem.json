@@ -1,0 +1,22 @@
+{
+    "folders": [
+        "Tests",
+        "Tests/test1",
+        "Tests/test2"
+    ],
+    "files": [
+        "Tests/README.md",
+
+        "Tests/test1/README.md",
+        "Tests/test1/Answer.hs",
+        "Tests/test1/Provided.hs",
+        "Tests/test1/Test.hs",
+        "Tests/test1/cases.json",
+
+        "Tests/test2/README.md",
+        "Tests/test2/Database.hs",
+        "Tests/test2/answer.txt",
+        "Tests/test2/cases.json"
+    ]
+}
+

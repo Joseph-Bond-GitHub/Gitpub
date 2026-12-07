@@ -1,0 +1,286 @@
+{
+    "mode": "numeric",
+    "answerFile": "answer.txt",
+    "cases": [
+        {
+            "id": 1,
+            "part": 1,
+            "label": "Score for Alfie",
+            "expected": 78,
+            "hint": "Filter by the student's name and retrieve the score."
+        },
+        {
+            "id": 2,
+            "part": 1,
+            "label": "Attendance for Amelia",
+            "expected": 98,
+            "hint": "Attendance is the fourth component of each tuple."
+        },
+        {
+            "id": 3,
+            "part": 1,
+            "label": "Score for Ben",
+            "expected": 64,
+            "hint": "Select Ben's record and retrieve its third component."
+        },
+        {
+            "id": 4,
+            "part": 1,
+            "label": "Year for Chloe",
+            "expected": 2,
+            "hint": "Year is the final component of each student tuple."
+        },
+        {
+            "id": 5,
+            "part": 1,
+            "label": "Attendance for Daniel",
+            "expected": 70,
+            "hint": "Check that you are retrieving attendance rather than score."
+        },
+        {
+            "id": 6,
+            "part": 1,
+            "label": "Score for Isla",
+            "expected": 96,
+            "hint": "Select the student with the matching name."
+        },
+        {
+            "id": 7,
+            "part": 1,
+            "label": "Score for Oscar",
+            "expected": 40,
+            "hint": "A score of exactly 40 is valid."
+        },
+        {
+            "id": 8,
+            "part": 1,
+            "label": "Attendance for Poppy",
+            "expected": 95,
+            "hint": "Retrieve the fourth component of the matching tuple."
+        },
+        {
+            "id": 9,
+            "part": 1,
+            "label": "Year for Sophie",
+            "expected": 1,
+            "hint": "Retrieve the final component of Sophie's record."
+        },
+        {
+            "id": 10,
+            "part": 1,
+            "label": "Total number of students",
+            "expected": 20,
+            "hint": "Investigate the length function."
+        },
+        {
+            "id": 11,
+            "part": 2,
+            "label": "Number of Maths students",
+            "expected": 7,
+            "hint": "Filter the database by subject before counting."
+        },
+        {
+            "id": 12,
+            "part": 2,
+            "label": "Number of CS students",
+            "expected": 7,
+            "hint": "The subject must match the string CS exactly."
+        },
+        {
+            "id": 13,
+            "part": 2,
+            "label": "Number of Physics students",
+            "expected": 6,
+            "hint": "Count only records whose subject is Physics."
+        },
+        {
+            "id": 14,
+            "part": 2,
+            "label": "Number of passing students",
+            "expected": 19,
+            "hint": "A passing score includes exactly 40."
+        },
+        {
+            "id": 15,
+            "part": 2,
+            "label": "Number of failing students",
+            "expected": 1,
+            "hint": "Failing scores are strictly below 40."
+        },
+        {
+            "id": 16,
+            "part": 2,
+            "label": "Number of first-class students",
+            "expected": 11,
+            "hint": "A first-class score is at least 70."
+        },
+        {
+            "id": 17,
+            "part": 2,
+            "label": "Number with attendance >= 90",
+            "expected": 9,
+            "hint": "Remember to include attendance equal to 90."
+        },
+        {
+            "id": 18,
+            "part": 2,
+            "label": "Number with attendance < 75",
+            "expected": 4,
+            "hint": "Attendance equal to 75 should not be included."
+        },
+        {
+            "id": 19,
+            "part": 2,
+            "label": "Number of first-year students",
+            "expected": 10,
+            "hint": "Filter using the year component."
+        },
+        {
+            "id": 20,
+            "part": 2,
+            "label": "Number of second-year students",
+            "expected": 10,
+            "hint": "Count the records whose year is 2."
+        },
+        {
+            "id": 21,
+            "part": 3,
+            "label": "Total score",
+            "expected": 1411,
+            "hint": "Extract every score and add the values together."
+        },
+        {
+            "id": 22,
+            "part": 3,
+            "label": "Total attendance",
+            "expected": 1697,
+            "hint": "Add the attendance values rather than the scores."
+        },
+        {
+            "id": 23,
+            "part": 3,
+            "label": "Average score",
+            "expected": 70,
+            "hint": "Divide the total score by the number of students using integer division."
+        },
+        {
+            "id": 24,
+            "part": 3,
+            "label": "Average attendance",
+            "expected": 84,
+            "hint": "Divide total attendance by the student count, rounding down."
+        },
+        {
+            "id": 25,
+            "part": 3,
+            "label": "Highest score",
+            "expected": 96,
+            "hint": "Investigate maximum after extracting the scores."
+        },
+        {
+            "id": 26,
+            "part": 3,
+            "label": "Lowest score",
+            "expected": 39,
+            "hint": "Investigate minimum after extracting the scores."
+        },
+        {
+            "id": 27,
+            "part": 3,
+            "label": "Highest attendance",
+            "expected": 100,
+            "hint": "Compare the attendance values rather than whole tuples."
+        },
+        {
+            "id": 28,
+            "part": 3,
+            "label": "Lowest attendance",
+            "expected": 60,
+            "hint": "Extract attendance before finding the minimum."
+        },
+        {
+            "id": 29,
+            "part": 3,
+            "label": "Total Maths score",
+            "expected": 513,
+            "hint": "Filter by subject, extract scores and calculate their sum."
+        },
+        {
+            "id": 30,
+            "part": 3,
+            "label": "Total Physics score",
+            "expected": 400,
+            "hint": "Only include scores belonging to Physics students."
+        },
+        {
+            "id": 31,
+            "part": 4,
+            "label": "First-class score AND attendance >= 90",
+            "expected": 9,
+            "hint": "Both conditions must be satisfied."
+        },
+        {
+            "id": 32,
+            "part": 4,
+            "label": "Score < 50 AND attendance < 75",
+            "expected": 3,
+            "hint": "Both comparisons are strict."
+        },
+        {
+            "id": 33,
+            "part": 4,
+            "label": "First-class CS students",
+            "expected": 4,
+            "hint": "Combine the subject condition with the score condition."
+        },
+        {
+            "id": 34,
+            "part": 4,
+            "label": "Passing first-year students",
+            "expected": 9,
+            "hint": "Check both the year and the passing threshold."
+        },
+        {
+            "id": 35,
+            "part": 4,
+            "label": "Total second-year score",
+            "expected": 834,
+            "hint": "Filter by year before summing the scores."
+        },
+        {
+            "id": 36,
+            "part": 4,
+            "label": "Highest first-year score",
+            "expected": 83,
+            "hint": "Find the maximum only after selecting first-year students."
+        },
+        {
+            "id": 37,
+            "part": 4,
+            "label": "Total attendance of first-class students",
+            "expected": 1030,
+            "hint": "Filter using score but sum the attendance values."
+        },
+        {
+            "id": 38,
+            "part": 4,
+            "label": "First-class score OR attendance >= 90",
+            "expected": 11,
+            "hint": "Use an OR condition rather than adding two separate counts."
+        },
+        {
+            "id": 39,
+            "part": 4,
+            "label": "Average score where attendance >= 90",
+            "expected": 86,
+            "hint": "Both the total and the divisor must come from the filtered records."
+        },
+        {
+            "id": 40,
+            "part": 4,
+            "label": "Number of distinct scores",
+            "expected": 20,
+            "hint": "Investigate removing duplicates before counting."
+        }
+    ]
+}

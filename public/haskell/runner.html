@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <script src="https://cdn.jsdelivr.net/npm/@live-codes/browser-haskell@0.1.2/dist/browser-haskell.iife.js"></script>
+</head>
+
+<body>
+
+<script>
+    let runtimePromise = null;
+
+    // Initialise the compiler before the first command.
+
+    function initialise() {
+        if (!runtimePromise) {
+            runtimePromise = BrowserHaskell.createHaskell();
+        }
+
+        return runtimePromise;
+    }
+
+    // Preload immediately.
+
+    initialise().catch(err => {
+        console.error("Haskell initialisation failed:", err);
+    });
+
+    // Keep using the same compiler instance.
+
+    addEventListener("message", async e => {
+        if (
+            e.source !== parent ||
+            e.origin !== location.origin ||
+            e.data?.kind !== "run"
+        ) {
+            return;
+        }
+
+        const { id, code, stdin } = e.data;
+
+        try {
+            const runtime = await initialise();
+
+            const result = await runtime.run({
+                code,
+                stdin
+            });
+
+            parent.postMessage({
+                kind: "result",
+                id,
+                result
+            }, location.origin);
+
+        } catch (err) {
+            parent.postMessage({
+                kind: "result",
+                id,
+                result: {
+                    error: String(err),
+                    exitCode: 1
+                }
+            }, location.origin);
+        }
+    });
+</script>
+
+</body>
+</html>
